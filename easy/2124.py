@@ -1,15 +1,21 @@
-"""2124. Check if All A's Appears Before All B's"""
+"""
+2124. Check if All A's Appears Before All B's
+
+https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/
+
+Weekly Contest 274
+"""
 
 
 class Solution:
     def checkString(self, s: str) -> bool:
-        try:
-            idx = s.index("b")
-        except ValueError:
-            return True
+        idx_a: int = -1
+        idx_b: int = -1
 
-        for i in range(idx + 1, len(s)):
-            if s[i] == "a":
-                return False
+        for idx, char in enumerate(s):
+            if char == "a":
+                idx_a = idx
+            elif char == "b" and idx_b == -1:
+                idx_b = idx
 
-        return True
+        return idx_b == -1 or idx_a < idx_b
