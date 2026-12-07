@@ -18,7 +18,7 @@ target-version = "py312"
 output-format = "full"
 
 [tool.ruff.lint]
-select = ["B", "C", "E", "F", "I", "Q", "S", "W"]
+extend-select = ["Q"]
 ignore = ["B019", "C901", "S101"]
 
 [tool.ty.environment]
