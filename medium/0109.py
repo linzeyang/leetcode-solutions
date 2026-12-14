@@ -1,7 +1,5 @@
 """109. Convert Sorted List to Binary Search Tree"""
 
-from typing import Optional
-
 
 # Definition for singly-linked list.
 class ListNode:
@@ -19,7 +17,7 @@ class TreeNode:
 
 
 class Solution:
-    def sortedListToBST(self, head: Optional[ListNode]) -> Optional[TreeNode]:
+    def sortedListToBST(self, head: ListNode | None) -> TreeNode | None:
         if not head:
             return
 
@@ -37,8 +35,10 @@ class Solution:
                 fast = fast.next
 
             prev = slow
+            assert slow is not None
             slow = slow.next
 
+        assert slow is not None
         root = TreeNode(val=slow.val)
         root.right = self.sortedListToBST(slow.next)
 

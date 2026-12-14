@@ -1,10 +1,14 @@
-"""3558. Number of Ways to Assign Edge Weights I"""
+"""
+3558. Number of Ways to Assign Edge Weights I
 
-from typing import List
+https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-i/
+
+Biweekly Contest 157
+"""
 
 
 class Solution:
-    def assignEdgeWeights(self, edges: List[List[int]]) -> int:
+    def assignEdgeWeights(self, edges: list[list[int]]) -> int:
         edges.sort(key=lambda item: item[0])
 
         node_level: dict[int, int] = {1: 0}
@@ -23,4 +27,4 @@ class Solution:
 
         max_level: int = max(node_level.values())
 
-        return 2 ** (max_level - 1) % (int(1e9) + 7)
+        return 2 ** (max_level - 1) % (1_000_000_007)

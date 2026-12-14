@@ -1,12 +1,11 @@
 """398. Random Pick Index"""
 
-from random import choice
-from typing import List
+import secrets
 
 
 class Solution:
-    def __init__(self, nums: List[int]):
-        self._con = {}
+    def __init__(self, nums: list[int]):
+        self._con: dict[int, list[int]] = {}
 
         for idx, num in enumerate(nums):
             if num not in self._con:
@@ -15,7 +14,7 @@ class Solution:
                 self._con[num].append(idx)
 
     def pick(self, target: int) -> int:
-        return choice(self._con[target])  # noqa: S311
+        return secrets.choice(self._con[target])
 
 
 # Your Solution object will be instantiated and called as such:

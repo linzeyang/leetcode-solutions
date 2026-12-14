@@ -1,7 +1,5 @@
 """2181. Merge Nodes in Between Zeros"""
 
-from typing import Optional
-
 
 # Definition for singly-linked list.
 class ListNode:
@@ -11,7 +9,8 @@ class ListNode:
 
 
 class Solution:
-    def mergeNodes(self, head: Optional[ListNode]) -> Optional[ListNode]:
+    def mergeNodes(self, head: ListNode | None) -> ListNode | None:
+        assert head is not None
         vals: list[int] = []
 
         cur = head.next

@@ -13,7 +13,6 @@ class Solution:
                 case "L":
                     stack.pop()
 
-            if len(stack) > out:
-                out = len(stack)
+            out = max(out, len(stack))
 
         return out

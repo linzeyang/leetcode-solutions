@@ -1,7 +1,5 @@
 """21. Merge Two Sorted Lists"""
 
-from typing import Optional
-
 
 # Definition for singly-linked list.
 class ListNode:
@@ -12,8 +10,8 @@ class ListNode:
 
 class Solution:
     def mergeTwoLists(
-        self, list1: Optional[ListNode], list2: Optional[ListNode]
-    ) -> Optional[ListNode]:
+        self, list1: ListNode | None, list2: ListNode | None
+    ) -> ListNode | None:
         if not list1:
             return list2
 
@@ -31,15 +29,15 @@ class Solution:
 
         while list1 or list2:
             if not list1:
+                assert list2 is not None
                 new.next = ListNode(val=list2.val)
                 list2 = list2.next
-            elif not list2:
-                new.next = ListNode(val=list1.val)
-                list1 = list1.next
-            elif list1.val <= list2.val:
+            elif not list2 or list1.val <= list2.val:
+                assert list1 is not None
                 new.next = ListNode(val=list1.val)
                 list1 = list1.next
             else:
+                assert list2 is not None
                 new.next = ListNode(val=list2.val)
                 list2 = list2.next
 

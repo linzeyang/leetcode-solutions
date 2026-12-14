@@ -15,13 +15,17 @@ class Solution:
         start: ListNode = list1
 
         for _ in range(a - 1):
+            assert start is not None
             start = start.next
 
         end = start
 
         for _ in range(b - a + 2):
+            assert end is not None
             end = end.next
 
+        assert start is not None
+        assert end is not None
         start.next = list2
 
         while list2.next:

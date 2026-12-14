@@ -16,16 +16,16 @@ class Solution:
             else:
                 evens_map[idx] = char
 
-        for idx, num in zip(
+        for idx, number in zip(
             list(odds_map.keys()), sorted(odds_map.values(), reverse=True), strict=False
         ):
-            temp[idx] = num
+            temp[idx] = number
 
-        for idx, num in zip(
+        for idx, number in zip(
             list(evens_map.keys()),
             sorted(evens_map.values(), reverse=True),
             strict=False,
         ):
-            temp[idx] = num
+            temp[idx] = number
 
         return int("".join(temp))

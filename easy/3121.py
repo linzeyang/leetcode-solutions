@@ -12,9 +12,9 @@ class Solution:
         mapping: dict[str, int] = {}
 
         for idx, char in enumerate(word):
-            if char.islower():  # last occurrence of lower case letter
-                mapping[char] = idx
-            elif char not in mapping:  # first occurrence of upper case letter
+            if (
+                char.islower() or char not in mapping
+            ):  # last occurrence of lower case letter
                 mapping[char] = idx
 
         out: int = 0

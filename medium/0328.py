@@ -1,7 +1,5 @@
 """328. Odd Even Linked List"""
 
-from typing import Optional
-
 
 # Definition for singly-linked list.
 class ListNode:
@@ -11,9 +9,9 @@ class ListNode:
 
 
 class Solution:
-    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+    def oddEvenList(self, head: ListNode | None) -> ListNode | None:
         if not head:
-            return
+            return None
 
         odd = head
         even_head = even = head.next
@@ -39,7 +37,7 @@ class Solution:
 
         odd.next = even_head
 
-        if even.next:
-            even.next = None
+        assert even is not None
+        even.next = None
 
         return head

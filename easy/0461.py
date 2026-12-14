@@ -15,4 +15,4 @@ class Solution:
 
         # return out
 
-        return bin(x ^ y).count("1")
+        return (x ^ y).bit_count()

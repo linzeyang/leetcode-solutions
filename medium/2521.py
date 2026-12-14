@@ -1,33 +1,33 @@
 """2521. Distinct Prime Factors of Product of Array"""
 
 import heapq
-from typing import List
 
 
 class Solution:
-    known_primes = [
-        2,
-        3,
-        5,
-        7,
-        11,
-        13,
-        17,
-        19,
-        23,
-        29,
-        31,
-        37,
-        41,
-        43,
-        47,
-        53,
-        59,
-        61,
-        67,
-    ]
+    def __init__(self):
+        self.known_primes: list[int] = [
+            2,
+            3,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29,
+            31,
+            37,
+            41,
+            43,
+            47,
+            53,
+            59,
+            61,
+            67,
+        ]
 
-    def distinctPrimeFactors(self, nums: List[int]) -> int:
+    def distinctPrimeFactors(self, nums: list[int]) -> int:
         heapq.heapify(self.known_primes)
 
         existing_factors = set()

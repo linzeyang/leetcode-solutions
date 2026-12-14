@@ -2,7 +2,9 @@
 
 
 # The isBadVersion API is already defined for you.
-def isBadVersion(version: int) -> bool: ...
+def isBadVersion(
+    version: int,
+) -> bool: ...  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
 
 
 class Solution:
@@ -10,7 +12,7 @@ class Solution:
         start, end = 1, n
 
         while start < end:
-            pick = (start + end) // 2
+            pick: int = (start + end) // 2
 
             if isBadVersion(pick):
                 end = pick

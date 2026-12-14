@@ -1,15 +1,13 @@
 """1630. Arithmetic Subarrays"""
 
-from typing import List
-
 
 class Solution:
     def checkArithmeticSubarrays(
         self,
-        nums: List[int],
-        l: List[int],  # noqa: E741
-        r: List[int],  # noqa: E741
-    ) -> List[bool]:
+        nums: list[int],
+        l: list[int],  # noqa: E741
+        r: list[int],
+    ) -> list[bool]:
         return [
             self._check(nums[low : high + 1]) for low, high in zip(l, r, strict=False)
         ]
@@ -20,7 +18,7 @@ class Solution:
 
         nums.sort()
 
-        diff = nums[0] - nums[1]
+        diff: int = nums[0] - nums[1]
 
         for idx in range(1, len(nums) - 1):
             if nums[idx] - nums[idx + 1] != diff:

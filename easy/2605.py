@@ -1,23 +1,19 @@
 """2605. Form Smallest Number From Two Digit Arrays"""
 
-from typing import List
-
 
 class Solution:
-    def minNumber(self, nums1: List[int], nums2: List[int]) -> int:
+    def minNumber(self, nums1: list[int], nums2: list[int]) -> int:
         arr1 = [0] * 10
         min1 = min2 = common = 10
 
         for num in nums1:
             arr1[num] = 1
-            if num < min1:
-                min1 = num
+            min1 = min(min1, num)
 
         for num in nums2:
             if arr1[num] and num < common:
                 common = num
-            if num < min2:
-                min2 = num
+            min2 = min(min2, num)
 
         if common < 10:
             return common

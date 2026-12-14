@@ -1,18 +1,22 @@
-"""1614. Maximum Nesting Depth of the Parentheses"""
+"""
+1614. Maximum Nesting Depth of the Parentheses
+
+https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/
+
+Weekly Contest 210
+"""
 
 
 class Solution:
     def maxDepth(self, s: str) -> int:
-        temp = []
-        out = 0
+        stack: list[str] = []
+        out: int = 0
 
         for char in s:
             if char == "(":
-                temp.append(char)
-                length = len(temp)
-                if length > out:
-                    out = length
+                stack.append(char)
+                out = max(out, len(stack))
             elif char == ")":
-                temp.pop()
+                stack.pop()
 
         return out

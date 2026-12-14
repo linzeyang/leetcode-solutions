@@ -1,7 +1,5 @@
 """1356. Sort Integers by The Number of 1 Bits"""
 
-from typing import List
-
 
 class Solution:
     """
@@ -9,5 +7,5 @@ class Solution:
     Biweekly Contest 20
     """
 
-    def sortByBits(self, arr: List[int]) -> List[int]:
-        return sorted(arr, key=lambda num: (bin(num).count("1"), num))
+    def sortByBits(self, arr: list[int]) -> list[int]:
+        return sorted(arr, key=lambda num: ((num).bit_count(), num))

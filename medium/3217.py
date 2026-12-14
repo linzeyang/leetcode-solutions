@@ -1,7 +1,5 @@
 """3217. Delete Nodes From Linked List Present in Array"""
 
-from typing import List, Optional
-
 
 # Definition for singly-linked list.
 class ListNode:
@@ -11,13 +9,12 @@ class ListNode:
 
 
 class Solution:
-    def modifiedList(
-        self, nums: List[int], head: Optional[ListNode]
-    ) -> Optional[ListNode]:
+    def modifiedList(self, nums: list[int], head: ListNode | None) -> ListNode | None:
         nums_set = set(nums)
 
         dummy_head = ListNode(val=-1, next=head)
 
+        assert head is not None
         prev, current, next_ = dummy_head, head, head.next
 
         while current:

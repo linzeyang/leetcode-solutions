@@ -1,9 +1,8 @@
 """341. Flatten Nested List Iterator"""
 
+from collections.abc import Iterable
 from copy import copy
-from typing import Iterable
-
-from typing_extensions import Self
+from typing import Self
 
 
 # """
@@ -16,6 +15,7 @@ class NestedInteger:
         @return True if this NestedInteger holds a single integer,
         rather than a nested list.
         """
+        raise NotImplementedError
 
     def getInteger(self) -> int:
         """
@@ -23,6 +23,7 @@ class NestedInteger:
         if it holds a single integer
         Return None if this NestedInteger holds a nested list
         """
+        raise NotImplementedError
 
     def getList(self) -> list[Self]:
         """
@@ -30,6 +31,7 @@ class NestedInteger:
         if it holds a nested list
         Return None if this NestedInteger holds a single integer
         """
+        raise NotImplementedError
 
 
 class NestedIterator:

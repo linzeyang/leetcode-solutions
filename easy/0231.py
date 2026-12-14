@@ -31,4 +31,4 @@ class Solution3:
         if n <= 0:
             return False
 
-        return bin(n).count("1") == 1
+        return (n).bit_count() == 1

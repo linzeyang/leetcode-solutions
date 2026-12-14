@@ -1,10 +1,8 @@
 """2171. Removing Minimum Number of Magic Beans"""
 
-from typing import List
-
 
 class Solution:
-    def minimumRemoval(self, beans: List[int]) -> int:
+    def minimumRemoval(self, beans: list[int]) -> int:
         beans.sort()
         summ = beans_to_keep = 0
 
@@ -12,7 +10,6 @@ class Solution:
             summ += num
             sub = (len(beans) - idx) * num
 
-            if sub > beans_to_keep:
-                beans_to_keep = sub
+            beans_to_keep = max(beans_to_keep, sub)
 
         return summ - beans_to_keep

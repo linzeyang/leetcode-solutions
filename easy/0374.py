@@ -6,7 +6,9 @@
 # @return -1 if num is higher than the picked number
 #          1 if num is lower than the picked number
 #          otherwise return 0
-def guess(num: int) -> int: ...
+def guess(
+    num: int,
+) -> int: ...  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
 
 
 class Solution:
@@ -14,7 +16,7 @@ class Solution:
         start, end = 1, n
 
         while start < end:
-            pick = (start + end) // 2
+            pick: int = (start + end) // 2
 
             if (result := guess(pick)) == 0:
                 return pick

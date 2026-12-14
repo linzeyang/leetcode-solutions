@@ -1,10 +1,8 @@
 """3576. Transform Array to All Equal Elements"""
 
-from typing import List
-
 
 class Solution:
-    def canMakeEqual(self, nums: List[int], k: int) -> bool:
+    def canMakeEqual(self, nums: list[int], k: int) -> bool:
         nums2: list[int] = nums[:]
 
         # convert all to 1
@@ -26,7 +24,4 @@ class Solution:
                 nums2[idx + 1] *= -1
                 counter += 1
 
-        if nums[-1] == -1 and counter <= k:
-            return True
-
-        return False
+        return bool(nums[-1] == -1 and counter <= k)

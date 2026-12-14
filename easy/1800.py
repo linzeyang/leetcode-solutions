@@ -1,10 +1,8 @@
 """1800. Maximum Ascending Subarray Sum"""
 
-from typing import List
-
 
 class Solution:
-    def maxAscendingSum(self, nums: List[int]) -> int:
+    def maxAscendingSum(self, nums: list[int]) -> int:
         if len(nums) == 1:
             return nums[0]
 
@@ -15,11 +13,9 @@ class Solution:
             if nums[idx] > nums[idx - 1]:
                 summ += nums[idx]
             else:
-                if summ > out:
-                    out = summ
+                out = max(out, summ)
                 summ = nums[idx]
 
-        if summ > out:
-            out = summ
+        out = max(out, summ)
 
         return out

@@ -19,7 +19,4 @@ class Solution:
                 counter = 1
             idx += 1
 
-        if counter == k:
-            return True
-
-        return False
+        return counter == k

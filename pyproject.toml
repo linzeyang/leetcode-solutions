@@ -18,8 +18,8 @@ target-version = "py312"
 output-format = "full"
 
 [tool.ruff.lint]
-extend-select = ["Q"]
-ignore = ["B019", "C901", "S101"]
+extend-select = ["C", "E", "Q", "S"]
+ignore = ["B019", "C901", "S101", "UP006", "UP035", "UP045"]
 
 [tool.ty.environment]
 python-version = "3.12"

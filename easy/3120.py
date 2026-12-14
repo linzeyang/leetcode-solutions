@@ -15,7 +15,7 @@ class Solution:
 
         out: int = 0
 
-        for key in counter.keys():
+        for key in counter:
             if key.islower() and key.upper() in counter:
                 out += 1
 

@@ -11,12 +11,10 @@ class Solution:
                 left += 1
                 right -= 1
             else:
-                if self._is_palindrome(s[left + 1 : right + 1]) or self._is_palindrome(
-                    s[left:right]
-                ):
-                    return True
-
-                return False
+                return bool(
+                    self._is_palindrome(s[left + 1 : right + 1])
+                    or self._is_palindrome(s[left:right])
+                )
 
         return True
 

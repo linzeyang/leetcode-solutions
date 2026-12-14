@@ -1,10 +1,8 @@
 """2815. Max Pair Sum in an Array"""
 
-from typing import List
-
 
 class Solution:
-    def maxSum(self, nums: List[int]) -> int:
+    def maxSum(self, nums: list[int]) -> int:
         mapping: dict[int, list[int]] = {}
 
         for num in nums:
@@ -25,8 +23,7 @@ class Solution:
 
             sub_maxx = sub_nums[-1] + sub_nums[-2]
 
-            if sub_maxx > out:
-                out = sub_maxx
+            out = max(out, sub_maxx)
 
         return out if out else -1
 

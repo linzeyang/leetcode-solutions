@@ -1,16 +1,15 @@
 """216. Combination Sum III"""
 
 from itertools import combinations
-from typing import List
 
 
 class Solution:
-    def combinationSum3(self, k: int, n: int) -> List[List[int]]:
+    def combinationSum3(self, k: int, n: int) -> list[list[int]]:
         return [list(comb) for comb in combinations(range(1, 10), k) if sum(comb) == n]
 
 
 class Solution2:
-    def combinationSum3(self, k: int, n: int) -> List[List[int]]:
+    def combinationSum3(self, k: int, n: int) -> list[list[int]]:
         results: list[list[int]] = []
 
         self._backtrack([], 1, k, n, results)
@@ -25,10 +24,7 @@ class Solution2:
                 results.append(path[:])
                 return True
 
-            if sum(path) > n:
-                return True
-
-            return False
+            return sum(path) > n
 
         for digit in range(init, 10):
             path.append(digit)

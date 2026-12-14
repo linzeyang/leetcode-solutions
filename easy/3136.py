@@ -19,4 +19,4 @@ class Solution:
             elif char.isalpha():
                 num_of_cons += 1
 
-        return False if (num_of_vowel < 1 or num_of_cons < 1) else True
+        return not (num_of_vowel < 1 or num_of_cons < 1)

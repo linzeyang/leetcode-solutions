@@ -17,7 +17,7 @@ class Solution:
 
         new = Node(val=1)
 
-        contained_nodes: dict[int, "Node"] = {1: new}
+        contained_nodes: dict[int, Node] = {1: new}
 
         new.neighbors = [
             self.clone_graph(neighbor, contained_nodes) for neighbor in node.neighbors
@@ -25,11 +25,11 @@ class Solution:
 
         return new
 
-    def clone_graph(self, node: "Node", contained_nodes: dict[int, "Node"]) -> "Node":
+    def clone_graph(self, node: Node, contained_nodes: dict[int, Node]) -> Node:
         if node.val in contained_nodes:
             return contained_nodes[node.val]
 
-        new = Node(val=node.val)
+        new: Node = Node(val=node.val)
 
         contained_nodes[node.val] = new
 

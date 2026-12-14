@@ -1,10 +1,8 @@
 """1282. Group the People Given the Group Size They Belong To"""
 
-from typing import List
-
 
 class Solution:
-    def groupThePeople(self, groupSizes: List[int]) -> List[List[int]]:
+    def groupThePeople(self, groupSizes: list[int]) -> list[list[int]]:
         temp: dict[int, list[int]] = {}
         out = []
 
@@ -18,6 +16,6 @@ class Solution:
                 temp[num] = [idx]
 
         for lis in temp.values():
-            out.append(lis)
+            out.append(lis.copy())
 
         return out

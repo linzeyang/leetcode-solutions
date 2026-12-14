@@ -23,8 +23,7 @@ class Solution:
             elif char.isdigit():
                 if not digit:
                     digit = True
-            elif char in specials:
-                if not special:
-                    special = True
+            elif char in specials and not special:
+                special = True
 
         return lower and upper and digit and special

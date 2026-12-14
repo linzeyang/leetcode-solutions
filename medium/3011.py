@@ -1,16 +1,14 @@
 """3011. Find if Array Can Be Sorted"""
 
-from typing import List
-
 
 class Solution:
-    def canSortArray(self, nums: List[int]) -> bool:
+    def canSortArray(self, nums: list[int]) -> bool:
         sections: list[tuple[int, int]] = []
         section: list[int] = [nums[0]]
-        target = bin(nums[0]).count("1")
+        target = nums[0].bit_count()
 
         for idx in range(1, len(nums)):
-            new = bin(nums[idx]).count("1")
+            new = nums[idx].bit_count()
 
             if target == new:
                 section.append(nums[idx])

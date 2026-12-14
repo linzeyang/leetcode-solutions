@@ -1,7 +1,5 @@
 """82. Remove Duplicates from Sorted List II"""
 
-from typing import Optional
-
 
 # Definition for singly-linked list.
 class ListNode:
@@ -11,7 +9,7 @@ class ListNode:
 
 
 class Solution:
-    def deleteDuplicates(self, head: Optional[ListNode]) -> Optional[ListNode]:
+    def deleteDuplicates(self, head: ListNode | None) -> ListNode | None:
         if not head or not head.next:
             return head
 
@@ -35,6 +33,7 @@ class Solution:
                     head = ListNode(k)
                     cur = head
                 else:
+                    assert cur is not None
                     cur.next = ListNode(k)
                     cur = cur.next
 

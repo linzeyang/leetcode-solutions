@@ -1,10 +1,8 @@
 """896. Monotonic Array"""
 
-from typing import List
-
 
 class Solution:
-    def isMonotonic(self, nums: List[int]) -> bool:
+    def isMonotonic(self, nums: list[int]) -> bool:
         length = len(nums)
 
         if length < 3:
@@ -21,9 +19,12 @@ class Solution:
                     flag = 1
                 else:
                     flag = -1
-            elif flag == 1 and nums[idx] < nums[idx - 1]:
-                return False
-            elif flag == -1 and nums[idx] > nums[idx - 1]:
+            elif (
+                flag == 1
+                and nums[idx] < nums[idx - 1]
+                or flag == -1
+                and nums[idx] > nums[idx - 1]
+            ):
                 return False
 
         return True

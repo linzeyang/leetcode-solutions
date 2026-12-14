@@ -1,7 +1,5 @@
 """1026. Maximum Difference Between Node and Ancestor"""
 
-from typing import Optional
-
 
 # Definition for a binary tree node.
 class TreeNode:
@@ -12,7 +10,7 @@ class TreeNode:
 
 
 class Solution:
-    def maxAncestorDiff(self, root: Optional[TreeNode]) -> int:
+    def maxAncestorDiff(self, root: TreeNode | None) -> int:
         return self._max_diff(root, ancestor_vals=[])
 
     def _max_diff(self, root, ancestor_vals: list[int]) -> int:
@@ -20,12 +18,10 @@ class Solution:
 
         if root.left:
             left_max = self._max_diff(root.left, ancestor_vals + [root.val])
-            if left_max > out:
-                out = left_max
+            out = max(out, left_max)
 
         if root.right:
             right_max = self._max_diff(root.right, ancestor_vals + [root.val])
-            if right_max > out:
-                out = right_max
+            out = max(out, right_max)
 
         return out

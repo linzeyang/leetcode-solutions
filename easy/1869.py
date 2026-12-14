@@ -15,20 +15,16 @@ class Solution:
                 current_streak += 1
             else:
                 if current == "0":
-                    if current_streak > zero_streak:
-                        zero_streak = current_streak
+                    zero_streak = max(zero_streak, current_streak)
                 else:
-                    if current_streak > one_streak:
-                        one_streak = current_streak
+                    one_streak = max(one_streak, current_streak)
 
                 current = s[idx]
                 current_streak = 1
 
         if current == "0":
-            if current_streak > zero_streak:
-                zero_streak = current_streak
+            zero_streak = max(zero_streak, current_streak)
         else:
-            if current_streak > one_streak:
-                one_streak = current_streak
+            one_streak = max(one_streak, current_streak)
 
         return one_streak > zero_streak

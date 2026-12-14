@@ -1,10 +1,8 @@
 """4. Median of Two Sorted Arrays"""
 
-from typing import List
-
 
 class Solution:
-    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
+    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:
         total = len(nums1) + len(nums2)
 
         if total == 0:
@@ -24,10 +22,7 @@ class Solution:
             if a == len(nums1):
                 temp.append(nums2[b])
                 b += 1
-            elif b == len(nums2):
-                temp.append(nums1[a])
-                a += 1
-            elif nums1[a] < nums2[b]:
+            elif b == len(nums2) or nums1[a] < nums2[b]:
                 temp.append(nums1[a])
                 a += 1
             else:

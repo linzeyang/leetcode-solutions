@@ -1,10 +1,8 @@
 """873. Length of Longest Fibonacci Subsequence"""
 
-from typing import List
-
 
 class Solution:
-    def lenLongestFibSubseq(self, arr: List[int]) -> int:
+    def lenLongestFibSubseq(self, arr: list[int]) -> int:
         sset: set[int] = set(arr)
         memory: set[tuple[int, int, int]] = set()
         out = 0
@@ -26,7 +24,6 @@ class Solution:
                         lenn += 1
                     a, b = b, a + b
 
-                if lenn > out:
-                    out = lenn
+                out = max(out, lenn)
 
         return out

@@ -1,7 +1,5 @@
 """3809. Best Reachable Tower"""
 
-from typing import List
-
 
 class Solution:
     """
@@ -10,8 +8,8 @@ class Solution:
     """
 
     def bestTower(
-        self, towers: List[List[int]], center: List[int], radius: int
-    ) -> List[int]:
+        self, towers: list[list[int]], center: list[int], radius: int
+    ) -> list[int]:
         maxq: int = -1
         maxxy: tuple = (float("inf"), float("inf"))
 
@@ -22,9 +20,8 @@ class Solution:
             if q > maxq:
                 maxq = q
                 maxxy = (x, y)
-            elif q == maxq:
-                if (x, y) < maxxy:
-                    maxxy = (x, y)
+            elif q == maxq and (x, y) < maxxy:
+                maxxy = (x, y)
 
         if maxq == -1:
             return [-1, -1]

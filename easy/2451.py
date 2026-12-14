@@ -1,17 +1,15 @@
 """2451. Odd String Difference"""
 
-from typing import List
-
 
 class Solution:
-    def oddString(self, words: List[str]) -> str:
+    def oddString(self, words: list[str]) -> str:
         dic: dict[tuple[int], list[str]] = {}
 
         for word in words:
             diff = self.get_diff(word)
 
             if diff not in dic:
-                if dic and len(list(dic.values())[0]) > 1:
+                if dic and len(next(iter(dic.values()))) > 1:
                     return word
                 dic[diff] = [word]
             else:
