@@ -1,4 +1,10 @@
-"""3360. Stone Removal Game"""
+"""
+3360. Stone Removal Game
+
+https://leetcode.com/problems/stone-removal-game/
+
+Biweekly Contest 144
+"""
 
 
 class Solution:
@@ -6,8 +12,8 @@ class Solution:
         if n < 10:
             return False
 
-        target = 10
-        is_alice = True
+        target: int = 10
+        is_alice: bool = True
 
         while n >= target:
             n -= target

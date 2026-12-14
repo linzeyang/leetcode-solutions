@@ -1,16 +1,20 @@
-"""1844. Replace All Digits with Characters"""
+"""
+1844. Replace All Digits with Characters
+
+https://leetcode.com/problems/replace-all-digits-with-characters/
+
+Biweekly Contest 51
+"""
 
 
 class Solution:
     def replaceDigits(self, s: str) -> str:
-        out = []
+        out: list[str] = []
 
-        for i in range(0, len(s), 2):
-            out.append(s[i])
-            if i != len(s) - 1:
-                out.append(self.shift(s[i], int(s[i + 1])))
+        for char in s:
+            if char.isalpha():
+                out.append(char)
+            else:
+                out.append(chr(ord(out[-1]) + int(char)))
 
         return "".join(out)
-
-    def shift(self, char: str, n: int) -> str:
-        return chr(ord(char) + n)
