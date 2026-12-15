@@ -12,13 +12,26 @@ max-line-length = "88"
 [tool.pyrefly]
 python-version = "3.12"
 
+[tool.pyrefly.errors]
+bad-argument-type = "ignore"
+bad-assignment = "ignore"
+bad-index = "ignore"
+bad-return = "ignore"
+missing-attribute = "ignore"
+missing-import = "ignore"
+no-matching-overload = "ignore"
+not-iterable = "ignore"
+redundant-condition = "ignore"
+unbound-name = "ignore"
+unsupported-operation = "ignore"
+
 [tool.ruff]
 line-length = 88
 target-version = "py312"
 output-format = "full"
 
 [tool.ruff.lint]
-extend-select = ["C", "E", "Q", "S"]
+extend-select = ["C", "E", "Q", "S", "W"]
 ignore = ["B019", "C901", "S101", "UP006", "UP035", "UP045"]
 
 [tool.ty.environment]

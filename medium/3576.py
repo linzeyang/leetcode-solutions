@@ -24,4 +24,4 @@ class Solution:
                 nums2[idx + 1] *= -1
                 counter += 1
 
-        return bool(nums[-1] == -1 and counter <= k)
+        return nums[-1] == -1 and counter <= k
