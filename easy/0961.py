@@ -12,3 +12,5 @@ class Solution:
                 return num
 
             seen_nums.add(num)
+
+        return -1

@@ -2,7 +2,7 @@
 
 from string import ascii_uppercase
 
-TEMP = dict(zip(ascii_uppercase, range(1, 27), strict=False))
+TEMP: dict[str, int] = dict(zip(ascii_uppercase, range(1, 27), strict=False))
 
 
 class Solution:

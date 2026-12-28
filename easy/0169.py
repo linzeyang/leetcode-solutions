@@ -21,6 +21,8 @@ class Solution:
             else:
                 return num
 
+        return -1
+
 
 class Solution2:
     def majorityElement(self, nums: List[int]) -> int:

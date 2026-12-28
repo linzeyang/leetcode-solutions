@@ -26,7 +26,7 @@ class Solution2:
 
         self._backtrack(nums, [], results)
 
-        return list(results)
+        return [list(result) for result in results]
 
     def _backtrack(
         self, nums: list[int], path: list[int], results: set[tuple[int, ...]]

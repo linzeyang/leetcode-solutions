@@ -19,6 +19,7 @@ class Solution:
         if not even_head:
             return head
 
+        assert even is not None
         current = even_head.next
 
         is_odd = False

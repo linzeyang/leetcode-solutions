@@ -10,3 +10,5 @@ class Solution:
         for num in range(2**length):
             if (st := f"{num:0>{length}b}") not in nums:
                 return st
+
+        return ""

@@ -21,7 +21,7 @@ class OrderedStream:
 
             self._idx += 1
 
-        return self._slots[idx : self._idx]
+        return [slot for slot in self._slots[idx : self._idx] if slot is not None]
 
 
 # Your OrderedStream object will be instantiated and called as such:

@@ -15,6 +15,9 @@ class FindElements:
     def __init__(self, root: Optional[TreeNode]):
         self._nums: set[int] = {0}
 
+        if root is None:
+            return
+
         root.val = 0
 
         self._recover(root)

@@ -3,7 +3,8 @@
 
 class Solution:
     def isCircularSentence(self, sentence: str) -> bool:
-        start = prev = None
+        start: str | None = None
+        prev: str | None = None
 
         for word in sentence.split():
             if start is None:
@@ -18,4 +19,5 @@ class Solution:
 
             prev = word
 
+        assert start is not None
         return word[-1] == start[0]

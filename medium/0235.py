@@ -20,6 +20,8 @@ class Solution:
             return root
 
         if p.val < root.val:
+            assert root.left is not None
             return self.lowestCommonAncestor(root.left, p, q)
 
+        assert root.right is not None
         return self.lowestCommonAncestor(root.right, p, q)

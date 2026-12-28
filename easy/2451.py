@@ -3,7 +3,7 @@
 
 class Solution:
     def oddString(self, words: list[str]) -> str:
-        dic: dict[tuple[int], list[str]] = {}
+        dic: dict[tuple[int, ...], list[str]] = {}
 
         for word in words:
             diff = self.get_diff(word)
@@ -20,5 +20,7 @@ class Solution:
                         if k != diff:
                             return v[0]
 
-    def get_diff(self, word: str) -> tuple[int]:
+        return ""
+
+    def get_diff(self, word: str) -> tuple[int, ...]:
         return tuple((ord(word[i]) - ord(word[i - 1])) for i in range(1, len(word)))

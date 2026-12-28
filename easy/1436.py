@@ -10,3 +10,5 @@ class Solution:
         for val in dic.values():
             if val not in dic:
                 return val
+
+        return ""

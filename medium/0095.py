@@ -15,7 +15,7 @@ class Solution:
     def generateTrees(self, n: int) -> List[Optional[TreeNode]]:
         return self._generate_trees(start=1, end=n)
 
-    def _generate_trees(self, start: int, end: int) -> list[TreeNode]:
+    def _generate_trees(self, start: int, end: int) -> list[TreeNode | None]:
         if start > end:
             return []
 
@@ -28,7 +28,7 @@ class Solution:
                 TreeNode(val=end, left=TreeNode(val=start)),
             ]
 
-        out: list[TreeNode] = []
+        out: list[TreeNode | None] = []
 
         for m in range(start, end + 1):
             lefts = self._generate_trees(start=start, end=m - 1)

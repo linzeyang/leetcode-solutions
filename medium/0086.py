@@ -29,12 +29,14 @@ class Solution:
                 if not head_of_less:
                     head_of_less = tail_of_less = current
                 else:
+                    assert tail_of_less is not None
                     tail_of_less.next = current
                     tail_of_less = current
             else:
                 if not head_of_great:
                     head_of_great = tail_of_great = current
                 else:
+                    assert tail_of_great is not None
                     tail_of_great.next = current
                     tail_of_great = current
 
@@ -46,6 +48,8 @@ class Solution:
         if not head_of_great:
             return head
 
+        assert tail_of_less is not None
+        assert tail_of_great is not None
         tail_of_less.next = head_of_great
         tail_of_great.next = None
 

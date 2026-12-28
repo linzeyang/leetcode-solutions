@@ -15,3 +15,5 @@ class Solution:
             summ += num
             if summ > half:
                 return out
+
+        return out

@@ -4,7 +4,7 @@
 class MinStack:
     def __init__(self):
         self._stack: list[int] = []
-        self._min_val = None
+        self._min_val: int | None = None
 
     def push(self, val: int) -> None:
         self._stack.append(val)
@@ -27,6 +27,7 @@ class MinStack:
         return self._stack[-1]
 
     def getMin(self) -> int:
+        assert self._min_val is not None
         return self._min_val
 
 

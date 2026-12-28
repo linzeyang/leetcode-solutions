@@ -26,7 +26,7 @@ class Solution:
             # using a larger index 'i' will result in a smaller distance (j' - i).
             seen_rev[self._reverse(num)] = jdx
 
-        return out if out != float("inf") else -1
+        return int(out) if out != float("inf") else -1
 
     def _reverse(self, num: int) -> int:
         return int(str(num)[::-1])

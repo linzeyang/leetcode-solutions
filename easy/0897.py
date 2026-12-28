@@ -22,6 +22,7 @@ class Solution:
         root.left = None
         root.right = right_tree_head
 
+        assert left_tree_head is not None
         return left_tree_head
 
     def _do_branch(
@@ -35,6 +36,7 @@ class Solution:
 
         if root.right is None:
             left_tree_head, left_tree_tail = self._do_branch(root.left)
+            assert left_tree_tail is not None
 
             left_tree_tail.right = root
             root.left = None
@@ -50,6 +52,7 @@ class Solution:
 
         left_tree_head, left_tree_tail = self._do_branch(root.left)
         right_tree_head, right_tree_tail = self._do_branch(root.right)
+        assert left_tree_tail is not None
 
         left_tree_tail.right = root
         root.left = None

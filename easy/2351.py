@@ -10,3 +10,5 @@ class Solution:
                 ss.add(char)
             else:
                 return char
+
+        return ""

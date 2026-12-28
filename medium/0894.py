@@ -17,14 +17,14 @@ class Solution:
         return self._possibles(n)
 
     @lru_cache(maxsize=10)
-    def _possibles(self, n: int) -> list[TreeNode]:
+    def _possibles(self, n: int) -> list[TreeNode | None]:
         if n == 1:
             return [TreeNode()]
 
         if n == 3:
             return [TreeNode(left=TreeNode(), right=TreeNode())]
 
-        out: list[TreeNode] = []
+        out: list[TreeNode | None] = []
 
         for num in range(1, n - 1, 2):
             for possi_left in self._possibles(n=num):

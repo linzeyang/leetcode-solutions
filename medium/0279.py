@@ -6,7 +6,7 @@ from functools import cache
 class Solution:
     @cache
     def numSquares(self, n: int) -> int:
-        min_num = None
+        min_num: int | None = None
         pivot = int(n**0.5)
 
         if pivot**2 == n:
@@ -20,4 +20,5 @@ class Solution:
 
             pivot -= 1
 
+        assert min_num is not None
         return min_num

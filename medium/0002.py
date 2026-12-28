@@ -32,7 +32,8 @@ class Solution:
             a = a.next if a else 0
             b = b.next if b else 0
 
-        if adv:
+        if adv != 0:
             current.next = ListNode(adv)
 
+        assert begin.next is not None
         return begin.next

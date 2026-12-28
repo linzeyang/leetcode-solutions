@@ -22,3 +22,5 @@ class Solution:
 
             if count > freq:
                 return target
+
+        return -1

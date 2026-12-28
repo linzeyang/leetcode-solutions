@@ -14,7 +14,7 @@ class Solution:
             else:
                 freq[num] += 1
 
-        queue: list[int] = []
+        queue: list[tuple[int, int]] = []
 
         for num, fre in freq.items():
             heapq.heappush(queue, (-fre, num))

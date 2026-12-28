@@ -1,6 +1,6 @@
 """341. Flatten Nested List Iterator"""
 
-from collections.abc import Iterable
+from collections.abc import Iterator
 from copy import copy
 from typing import Self
 
@@ -36,7 +36,7 @@ class NestedInteger:
 
 class NestedIterator:
     def __init__(self, nestedList: list[NestedInteger]):
-        self._iter_chain: list[Iterable[NestedInteger]] = [iter(nestedList)]
+        self._iter_chain: list[Iterator[NestedInteger]] = [iter(nestedList)]
 
     def next(self) -> int:
         if not self._iter_chain:

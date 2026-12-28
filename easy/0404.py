@@ -16,7 +16,7 @@ class Solution:
         if root is None:
             return 0
 
-        return sub_tree(root.left, is_left=1) + sub_tree(root.right, is_left=0)
+        return sub_tree(root.left, is_left=True) + sub_tree(root.right, is_left=False)
 
 
 def sub_tree(node: Optional[TreeNode], is_left: bool) -> int:
@@ -26,4 +26,4 @@ def sub_tree(node: Optional[TreeNode], is_left: bool) -> int:
     if node.left is None and node.right is None:
         return node.val if is_left else 0
 
-    return sub_tree(node.left, is_left=1) + sub_tree(node.right, is_left=0)
+    return sub_tree(node.left, is_left=True) + sub_tree(node.right, is_left=False)

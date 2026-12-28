@@ -12,7 +12,8 @@ class Solution:
 
         n_before_one = False
 
-        idx_one = idx_n = None
+        idx_one: int | None = None
+        idx_n: int | None = None
 
         for idx, num in enumerate(nums):
             if idx_one is not None and idx_n is not None:
@@ -28,6 +29,9 @@ class Solution:
 
             elif num == 1:
                 idx_one = idx
+
+        assert idx_one is not None
+        assert idx_n is not None
 
         return (
             idx_one + length - 1 - idx_n

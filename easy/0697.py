@@ -13,7 +13,7 @@ class Solution:
             return 1
 
         targets = {num for num, val in cc.items() if val == degree}
-        temp = {}
+        temp: dict[int, list[int | None]] = {}
 
         for idx, num in enumerate(nums):
             if num not in targets:
@@ -24,4 +24,8 @@ class Solution:
             else:
                 temp[num][-1] = idx
 
-        return min(lis[-1] - lis[0] + 1 for lis in temp.values())
+        return min(
+            lis[-1] - lis[0] + 1
+            for lis in temp.values()
+            if lis[-1] is not None and lis[0] is not None
+        )

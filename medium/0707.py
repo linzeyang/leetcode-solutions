@@ -48,6 +48,7 @@ class MyLinkedList:
             return
 
         node = self.head
+        prev: Node | None = None
 
         for _ in range(index):
             if not node:
@@ -56,6 +57,7 @@ class MyLinkedList:
             prev = node
             node = node.next
 
+        assert prev is not None
         prev.next = Node(val, node)
 
     def deleteAtIndex(self, index: int) -> None:
@@ -67,6 +69,7 @@ class MyLinkedList:
             return
 
         node = self.head
+        prev: Node | None = None
 
         for _ in range(index):
             if not node.next:
@@ -75,6 +78,7 @@ class MyLinkedList:
             prev = node
             node = node.next
 
+        assert prev is not None
         prev.next = node.next
 
 

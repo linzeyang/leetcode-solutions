@@ -25,7 +25,7 @@ class Solution2:
         out: list[list[int]] = [[]]
 
         for idx in range(1, len(nums) + 1):
-            out.extend(self._subsets(idx, nums))
+            out.extend(list(s) for s in self._subsets(idx, nums))
 
         return out
 

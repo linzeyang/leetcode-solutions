@@ -12,7 +12,7 @@ class Solution:
     def mergeInBetween(
         self, list1: ListNode, a: int, b: int, list2: ListNode
     ) -> ListNode:
-        start: ListNode = list1
+        start: ListNode | None = list1
 
         for _ in range(a - 1):
             assert start is not None

@@ -5,7 +5,7 @@ from typing import List
 
 # Definition for a Node.
 class Node:
-    def __init__(self, val=None, children=None):
+    def __init__(self, val: int = 0, children: list["Node"] | None = None):
         self.val = val
         self.children = children
 
@@ -17,7 +17,8 @@ class Solution:
 
         ll = [root.val]
 
-        for child in root.children:
-            ll.extend(self.preorder(child))
+        if root.children:
+            for child in root.children:
+                ll.extend(self.preorder(child))
 
         return ll

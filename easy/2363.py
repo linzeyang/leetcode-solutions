@@ -5,7 +5,7 @@ class Solution:
     def mergeSimilarItems(
         self, items1: list[list[int]], items2: list[list[int]]
     ) -> list[list[int]]:
-        dic: dict[int, int] = dict(items1)
+        dic: dict[int, int] = {item[0]: item[1] for item in items1}
 
         for v, w in items2:
             if v not in dic:

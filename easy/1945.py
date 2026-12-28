@@ -8,6 +8,8 @@ class Solution:
         if len(converted) == 1:
             return int(converted)
 
+        out = 0
+
         for _ in range(k):
             out = sum(int(char) for char in converted)
 

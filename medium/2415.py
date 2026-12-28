@@ -30,6 +30,7 @@ class Solution:
             for node in level:
                 if node.left:
                     temp_level.append(node.left)
+                    assert node.right is not None
                     temp_level.append(node.right)
 
             level = temp_level

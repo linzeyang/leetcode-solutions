@@ -5,7 +5,7 @@ from typing import List
 
 class Solution:
     def findMaxAverage(self, nums: List[int], k: int) -> float:
-        max_sum = None
+        max_sum: int | None = None
         left = right = summ = 0
 
         while right < len(nums):
@@ -22,4 +22,5 @@ class Solution:
                 left += 1
                 right += 1
 
+        assert max_sum is not None
         return max_sum / k

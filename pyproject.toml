@@ -13,17 +13,7 @@ max-line-length = "88"
 python-version = "3.12"
 
 [tool.pyrefly.errors]
-bad-argument-type = "ignore"
-bad-assignment = "ignore"
-bad-index = "ignore"
-bad-return = "ignore"
-missing-attribute = "ignore"
 missing-import = "ignore"
-no-matching-overload = "ignore"
-not-iterable = "ignore"
-redundant-condition = "ignore"
-unbound-name = "ignore"
-unsupported-operation = "ignore"
 
 [tool.ruff]
 line-length = 88
@@ -40,16 +30,6 @@ root = ["./"]
 
 [tool.ty.rules]
 import-not-found = "ignore"
-invalid-argument-type = "ignore"
-invalid-assignment = "ignore"
-invalid-explicit-return = "ignore"
-invalid-implicit-return = "ignore"
-no-matching-overload = "ignore"
-not-iterable = "ignore"
-not-subscriptable = "ignore"
-possibly-missing-attribute = "ignore"
-unresolved-reference = "ignore"
-unsupported-operator = "ignore"
 
 [tool.ty.terminal]
 output-format = "full"
