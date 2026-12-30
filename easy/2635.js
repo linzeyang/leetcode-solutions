@@ -8,7 +8,7 @@
 
 var map = function (arr, fn) {
   const len = arr.length;
-  const mappedArr = new Array(len);
+  const mappedArr = Array.from({ length: len });
 
   for (let i = 0; i < len; i++) {
     mappedArr[i] = fn(arr[i], i);

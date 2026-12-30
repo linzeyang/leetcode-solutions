@@ -1,24 +1,21 @@
-"""2053. Kth Distinct String in an Array"""
+"""
+2053. Kth Distinct String in an Array
 
+https://leetcode.com/problems/kth-distinct-string-in-an-array/
+
+Biweekly Contest 64
+"""
+
+from collections import Counter
 from typing import List
 
 
 class Solution:
     def kthDistinct(self, arr: List[str], k: int) -> str:
-        dic = {}
+        counter: Counter[str] = Counter(arr)
 
-        for word in arr:
-            if word not in dic:
-                dic[word] = 1
-            else:
-                dic[word] += 1
+        distinct_strings: tuple[str, ...] = tuple(
+            string for string, count in counter.items() if count == 1
+        )
 
-        counter = 0
-
-        for word, val in dic.items():
-            if val == 1:
-                counter += 1
-                if counter == k:
-                    return word
-
-        return ""
+        return distinct_strings[k - 1] if len(distinct_strings) >= k else ""
